@@ -13,7 +13,7 @@ public class  CaeserTeleop extends OpMode {
     private Feeders feeders = null;
     private Intake intake = null;
     private Webcam webcam = null;
-    private boolean useDash = true;
+    private boolean useDash = false;
     int count1 =0;
     int count2=0;
     int count3=0;
