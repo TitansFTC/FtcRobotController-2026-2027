@@ -30,6 +30,8 @@ public class CaeserAutoShooter extends LinearOpMode {
     public Yeeters yeeter = null;
     public Feeders feeder = null;
     private Webcam webcam = null;
+    private boolean useDash = false;
+
     private static final double kP = 100;
     private static final double kI = 10;
     private static double kF = 13;
@@ -40,9 +42,13 @@ public class CaeserAutoShooter extends LinearOpMode {
         feeder = new Feeders(hardwareMap);
         odometry = new Odometry(hardwareMap);
         intake = new Intake(hardwareMap);
-
-        dashboard = FtcDashboard.getInstance();
-        dashboardTelemetry = dashboard.getTelemetry();
+        if (useDash){
+            dashboard = FtcDashboard.getInstance();
+            dashboardTelemetry = dashboard.getTelemetry();
+        }
+        else{
+            dashboardTelemetry = telemetry;
+        }
 
         telemetry.addData("Status", "Initialized");
     }
@@ -71,11 +77,13 @@ public class CaeserAutoShooter extends LinearOpMode {
         feeder.backwards();
 
         // Move diagonally
-        driveBase.odoMoveLoop(-33, -30, 0, dashboardTelemetry, odometry);
+        driveBase.odoMoveLoop(-34, -30, 0, dashboardTelemetry, odometry);
         intake.holdPosition();
+        driveBase.stop();
+        sleep(1000);
 
         // Move forward to parking
-        driveBase.odoMoveLoop(-36, -85, 0, dashboardTelemetry, odometry);
+        driveBase.odoMoveLoop(-37, -85, 0, dashboardTelemetry, odometry);
         intake.holdPosition();
 
         driveBase.stop();

@@ -38,9 +38,6 @@ public void init() {
     else{
         dashboardTelemetry = telemetry;
     }
-
-
-
     telemetry.addData("Status", "Initialized");
 }
 @Override

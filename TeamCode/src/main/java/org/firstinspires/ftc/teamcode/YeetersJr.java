@@ -26,7 +26,7 @@ public class YeetersJr {
 
     public static final double kF = 13;
 
-    private double yeeterTargetVelocity = 1480;
+    private double yeeterTargetVelocity = 1250;
     private boolean toggle = false;
     private boolean yeeterActive = false;
     private DcMotorEx YeeterJr = null;

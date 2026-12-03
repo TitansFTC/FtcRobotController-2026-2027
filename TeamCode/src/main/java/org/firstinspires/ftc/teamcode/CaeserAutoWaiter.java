@@ -30,7 +30,7 @@ public class CaeserAutoWaiter extends LinearOpMode {
     public Yeeters yeeter = null;
     public Feeders feeder = null;
     private Webcam webcam = null;
-
+    private boolean useDash = false;
     private static final double kP = 100;
     private static final double kI = 10;
     private static double kF = 13;
@@ -42,9 +42,13 @@ public class CaeserAutoWaiter extends LinearOpMode {
         odometry = new Odometry(hardwareMap);
         intake = new Intake(hardwareMap);
         webcam = new Webcam(hardwareMap, telemetry);
-
-        dashboard = FtcDashboard.getInstance();
-        dashboardTelemetry = dashboard.getTelemetry();
+        if (useDash){
+            dashboard = FtcDashboard.getInstance();
+            dashboardTelemetry = dashboard.getTelemetry();
+        }
+        else{
+            dashboardTelemetry = telemetry;
+        }
 
         telemetry.addData("Status", "Initialized");
     }

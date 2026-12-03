@@ -14,7 +14,7 @@ public class Yeeters {
     private static final double kP = 25;
     private static final double kI = 1;
     private static final double kD = 0.0;
-    private static double kF = 5;
+    private static final double kF = 5;
     private static final double EPSILON = 0.03;
     private static final double alpha = 1114.84;
     private static final double beta = 1.68;

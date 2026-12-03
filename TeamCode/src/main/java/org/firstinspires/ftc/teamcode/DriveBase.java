@@ -123,7 +123,7 @@ public class DriveBase {
         telemetry.addData("rel_tar_T", rel_Heading);
 
         // Skip if we have reached target
-        if ((Math.sqrt(rel_tar_x * rel_tar_x + rel_tar_y * rel_tar_y) <= 1.5) && (Math.abs(rel_Heading) <= 3)) {
+        if ((Math.sqrt(rel_tar_x * rel_tar_x + rel_tar_y * rel_tar_y) <= 1) && (Math.abs(rel_Heading) <= 3)) {
             leftFront.setPower(0);
             leftBack.setPower(0);
             rightBack.setPower(0);
@@ -160,10 +160,10 @@ public class DriveBase {
         double distanceAway  = Math.sqrt(rel_tar_x*rel_tar_x + rel_tar_y*rel_tar_y);
         double powerFraction = Math.max(0.15, Math.min(SLOW_POWER_FRACTION, distanceAway / 60));
 
-        double lfp = ((-rel_pos_y + -rel_pos_x) + rel_angle);
-        double lbp = ((-rel_pos_y +  rel_pos_x) + rel_angle);
-        double rfp = (( rel_pos_y + -rel_pos_x) + rel_angle);
-        double rbp = (( rel_pos_y +  rel_pos_x) + rel_angle);
+        double lfp = ((-rel_pos_y + -rel_pos_x) + rel_angle)*powerFraction;
+        double lbp = ((-rel_pos_y +  rel_pos_x) + rel_angle)*powerFraction;
+        double rfp = (( rel_pos_y + -rel_pos_x) + rel_angle)*powerFraction;
+        double rbp = (( rel_pos_y +  rel_pos_x) + rel_angle)*powerFraction;
 
         if ((Math.abs(lfp) >= 1) || (Math.abs(rfp) >= 1) || (Math.abs(lbp) >= 1) || (Math.abs(rbp) >= 1)) {
             double highestPower = Math.max(Math.max(Math.abs(lfp), Math.abs(rfp)), Math.max(Math.abs(rbp), Math.abs(lbp)));
@@ -173,10 +173,10 @@ public class DriveBase {
             rbp = rbp / highestPower;
         }
 
-        leftFront.setPower(lfp * powerFraction);
-        rightFront.setPower(rfp * powerFraction);
-        leftBack.setPower(lbp * powerFraction);
-        rightBack.setPower(rbp * powerFraction);
+        leftFront.setPower(lfp);
+        rightFront.setPower(rfp);
+        leftBack.setPower(lbp);
+        rightBack.setPower(rbp);
 
         telemetry.addData("rel_X", rel_pos_x);
         telemetry.addData("rel_Y", rel_pos_y);
