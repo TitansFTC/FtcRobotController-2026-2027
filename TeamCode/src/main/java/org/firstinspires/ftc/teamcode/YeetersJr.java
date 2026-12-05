@@ -65,11 +65,14 @@ public class YeetersJr {
         if (gamepad.b) {
             spinnerLeftPower = FAST_POWER_FRACTION;
             spinnerRightPower = -FAST_POWER_FRACTION;
-
         }
         else {
             spinnerLeftPower = 0;
             spinnerRightPower = 0;
+        }
+        if (gamepad.x) {
+            spinnerLeftPower = -FAST_POWER_FRACTION;
+            spinnerRightPower = FAST_POWER_FRACTION;
         }
         if (gamepad.leftTriggerWasPressed()) {
             launcherActive=!launcherActive;

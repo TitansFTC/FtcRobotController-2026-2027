@@ -16,9 +16,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 
 import java.util.ArrayList;
 import java.util.List;
-
 public class Webcam {
-
     private AprilTagProcessor aprilTagProcessor;
     private VisionPortal visionPortal;
     private List<AprilTagDetection> detectedTags = new ArrayList<>();
@@ -27,7 +25,6 @@ public class Webcam {
     private double targetDistance = 0;
     private double targetBearing = 180;
     private double targetX = 0;
-
     public Webcam(HardwareMap hwMap, Telemetry telemetry){
         this.telemetry=telemetry;
         aprilTagProcessor=new AprilTagProcessor.Builder()
@@ -42,14 +39,11 @@ public class Webcam {
         builder.setCameraResolution(new Size(640, 480));
         builder.addProcessor(aprilTagProcessor);
         visionPortal = builder.build();
-
         rgbIndicator = hwMap.get(Servo.class, "rgbIndicator");
     }
-
     public List<AprilTagDetection> getDetectedTags(){
         return detectedTags;
     }
-
     public void displayDetectionTelemetry(AprilTagDetection detectedId){
         /*
         if (detectedId==null){return;}
@@ -64,7 +58,6 @@ public class Webcam {
         }
         */
     }
-
     public AprilTagDetection getTagBySpecificId(int id){/*
         for(AprilTagDetection detection: detectedTags){
             if(detection.id==id){
@@ -74,15 +67,12 @@ public class Webcam {
         */
         return null;
     }
-
     public void loop(Telemetry telemetry) {
         // Update detected tags
         detectedTags=aprilTagProcessor.getDetections();
-
         targetDistance = 0;
         targetX=0;
         targetBearing = 180;
-
         for (AprilTagDetection detection : detectedTags) {
             if (detection instanceof AprilTagSingleDetection) {
                 continue;
@@ -98,13 +88,9 @@ public class Webcam {
                     targetDistance=detection.ftcPose.y;
                     targetBearing=detection.ftcPose.bearing;
                 }
-
                 telemetry.addData("targetZ", targetX);
-
             }
         }   // end for() loop
-
-
         // Control RGB
         if (targetDistance > 0) {
             if (Math.abs(targetBearing) < 1) {
@@ -119,9 +105,7 @@ public class Webcam {
         } else {
             rgbIndicator.setPosition(0.1); // Black
         }
-
     }
-
     public double getTargetDistance() {
         return targetDistance;
     }
@@ -131,12 +115,7 @@ public class Webcam {
         }
     }
     public double getTargetX(){return targetX;}
-
     public double getTargetBearing(){
         return targetBearing;
     }
-
-
-
 }
-
